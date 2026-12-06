@@ -145,9 +145,7 @@
     .radio-dial i { width: 3px; height: var(--bar,18px); border-radius: 4px; background: #bd7d78; transform-origin: center; animation: equalize 1.3s ease-in-out infinite alternate; }
     .radio-dial i:nth-child(3n) { animation-delay: -.4s; }
     .radio-dial i:nth-child(2n) { animation-delay: -.8s; }
-    .scene-tile { position: absolute; z-index: 4; left: 24%; bottom: 1%; width: 111px; height: 111px; display: grid; place-items: center; border: 5px solid rgba(255,255,255,.72); border-radius: 25px; color: #2a252d; background: #f3c36f; box-shadow: 0 17px 30px rgba(55,36,30,.2); transform: rotate(-9deg); animation: float-tile 6.5s ease-in-out infinite; }
-    .scene-tile span { font: 700 45px/.9 var(--display); letter-spacing: -.1em; }
-    .scene-tile small { position: absolute; bottom: 12px; color: rgba(42,37,45,.72); font: 8px var(--mono); letter-spacing: .12em; }
+    .scene-chelo-icon { position:absolute; z-index:4; left:24%; bottom:1%; width:98px; height:98px; object-fit:cover; border-radius:23%; filter:drop-shadow(0 17px 24px rgba(30,18,38,.28)); transform:rotate(-8deg); animation:float-chelo-icon 6.5s ease-in-out infinite; }
     .scene-scribble { position: absolute; z-index: 5; right: 2%; bottom: 5%; color: #957d91; font: 600 23px/1 "Caveat", cursive; transform: rotate(-8deg); }
 
     /* Work: each category gets a different visual rhythm. */
@@ -284,7 +282,7 @@
     @keyframes pop-in { from { opacity: 0; transform: translateY(7px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes float-left { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-9px) rotate(-4deg); } }
     @keyframes float-right { 0%,100% { transform: translateY(0) rotate(7deg); } 50% { transform: translateY(8px) rotate(5deg); } }
-    @keyframes float-tile { 0%,100% { transform: translateY(0) rotate(-9deg); } 50% { transform: translateY(-10px) rotate(-6deg); } }
+    @keyframes float-chelo-icon { 0%,100% { transform:translateY(0) rotate(-8deg); } 50% { transform:translateY(-9px) rotate(-5deg); } }
     @keyframes equalize { from { transform: scaleY(.48); opacity: .65; } to { transform: scaleY(1.18); opacity: 1; } }
     @keyframes bounce-loop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-17px); } }
 
@@ -320,8 +318,7 @@
       .hero-scene { min-height: 275px; width: 100%; margin-top: 7px; }
       .scene-chat { width: 69%; top: 12%; left: 1%; padding: 12px; }
       .scene-radio { width: 57%; right: 0; top: 43%; padding: 12px; }
-      .scene-tile { left: 22%; bottom: 0; width: 88px; height: 88px; border-radius: 20px; }
-      .scene-tile span { font-size: 35px; }
+      .scene-chelo-icon { left:22%; bottom:0; width:78px; height:78px; }
       .scene-chip.one { top: 3%; right: 0; }
       .scene-chip.two { bottom: 7%; }
       .scene-scribble { bottom: 2%; right: 1%; font-size: 19px; }
@@ -1073,17 +1070,6 @@
     /* Expandable project catalogue: native details keeps content crawlable and keyboard-accessible. */
     .category > summary { list-style: none; cursor: pointer; }
     .category > summary::-webkit-details-marker { display: none; }
-    .category-head { position: relative; padding-right: 28px; }
-    .category-head::after {
-      content: "+";
-      position: absolute;
-      right: 2px;
-      top: 0;
-      color: #d8c4d3;
-      font: 500 18px/1 var(--display);
-      transition: transform 160ms var(--ease);
-    }
-    .category[open] > .category-head::after { content: "−"; }
     .category > summary:focus-visible { outline: 2px solid var(--coral); outline-offset: 5px; border-radius: 4px; }
     .category > .rework-grid { padding-top: 2px; }
 
@@ -1834,6 +1820,24 @@ body[data-theme="dark"] .community-card {
     .motion-reveal, .motion-reveal.is-visible { opacity: 1; transform: none; transition: none !important; }
     .profile-card, .about-copy, .contact-row, .community-card, .socials a.social-link { transition: none !important; }
   }
+
+
+    /* New portfolio entries: restrained accents, with the existing motion language preserved. */
+    .featured-category .category-head strong::before { background:#d9c4ec; box-shadow:0 0 0 3px rgba(217,196,236,.11); }
+    .social-category .category-head strong::before { background:#b9a6d4; box-shadow:0 0 0 3px rgba(185,166,212,.10); }
+    .audio-category .category-head strong::before { background:#a99bff; box-shadow:0 0 0 3px rgba(169,155,255,.10); }
+    .games-category .category-head strong::before { background:#e3a1a0; box-shadow:0 0 0 3px rgba(227,161,160,.10); }
+    .tools-category .category-head strong::before { background:#9bc8b3; box-shadow:0 0 0 3px rgba(155,200,179,.10); }
+    .experiments-category .category-head strong::before { background:#c69cda; box-shadow:0 0 0 3px rgba(198,156,218,.10); }
+    .featured-category .project-tab { border-color:rgba(196,167,255,.24); background:rgba(196,167,255,.045); }
+    .featured-category .project-tab:hover,
+    .featured-category .project-tab[open] { border-color:rgba(196,167,255,.48); background:rgba(196,167,255,.07); }
+    .nonodream-tab-mark { background:#9bc8b3; box-shadow:0 0 0 4px rgba(155,200,179,.12); }
+    #chelo { --card-accent:#c4a7ff; }
+    #nonodream { --card-accent:#9bc8b3; }
+    .nonodream-icon { display:grid; place-items:center; background:rgba(155,200,179,.13); color:#a9d8c4; font-size:21px; }
+    @media (prefers-reduced-motion:reduce) { .scene-chelo-icon { animation:none; } }
+
 </style>
 
 </head>
@@ -1904,7 +1908,7 @@ body[data-theme="dark"] .community-card {
 <div class="radio-kicker">A WORLD OF SOUND</div><strong class="radio-name">AIRWAVE</strong>
 <div aria-hidden="true" class="radio-dial"><i style="--bar:13px"></i><i style="--bar:21px"></i><i style="--bar:29px"></i><i style="--bar:17px"></i><i style="--bar:35px"></i><i style="--bar:24px"></i><i style="--bar:14px"></i><i style="--bar:31px"></i><i style="--bar:19px"></i><i style="--bar:26px"></i><i style="--bar:12px"></i></div>
 </div>
-<div class="scene-tile"><span>24</span><small>PLAY A LITTLE</small></div>
+<img class="scene-chelo-icon" src="assets/chelo-app-icon.png" alt="" aria-hidden="true" width="104" height="104" fetchpriority="high" decoding="async"/>
 </div>
 </div>
 </section>
@@ -1914,9 +1918,25 @@ body[data-theme="dark"] .community-card {
 <div>
 <h2>Projects</h2>
 </div>
-<div aria-live="polite" class="work-index" id="projectCount">10 PROJECTS</div>
+<div aria-live="polite" class="work-index" id="projectCount">12 PROJECTS</div>
 </div>
-<section class="category">
+<section class="category featured-category">
+<div class="category-head"><strong>00 / Featured project</strong><span>THE ONE I'M MOST EXCITED ABOUT</span></div>
+<div class="rework-grid project-tab-list">
+<details class="project-tab" data-project="chelo">
+<summary class="project-tab-head"><span aria-hidden="true" class="project-tab-mark"></span><span class="project-tab-copy"><span class="project-tab-name">Chelo</span><span class="project-tab-teaser">Starts at 200 Elo. Learns your style. Grows with you.</span></span><span class="project-tab-kind">CHESS COMPANION · OFFLINE-FIRST</span><span aria-hidden="true" class="project-tab-toggle"></span></summary>
+<div class="project-tab-panel">
+<article class="rework-card featured" id="chelo">
+<div class="rework-top"><span class="rework-type">CHESS COMPANION · OFFLINE-FIRST</span></div>
+<p class="project-detail">Chelo grows through the games you play together. Its Bond memory learns your openings and habits; a separate Arena memory develops through companion battles. The chess engine and study tools work offline, with live friend matches when you want to connect.</p>
+<ul class="project-highlights"><li>All 32 pieces can be customised individually with your own art, animation, sounds and move effects</li><li>18,000 offline puzzles, 2,439 openings, 36 lessons and game review</li><li>75 languages and regional dialects</li><li>Live friend matches, Chelo-vs-Chelo duels and Battle Arena</li></ul>
+<div aria-label="Chelo links" class="project-links"><a class="project-source" href="https://github.com/PrasannaOne/Chelo-UCI" rel="noopener noreferrer" target="_blank">Engine source <span>↗</span></a><a class="project-live" href="https://chelo.in/" rel="noopener noreferrer" target="_blank">Play Chelo <span>↗</span></a></div>
+</article>
+</div>
+</details>
+</div>
+</section>
+<section class="category social-category">
 <div class="category-head"><strong>01 / Social</strong></div>
 <div class="rework-grid project-tab-list">
 <details class="project-tab" data-project="neruko"><summary class="project-tab-head"><span aria-hidden="true" class="project-tab-mark"></span><span class="project-tab-copy"><span class="project-tab-name">Neruko</span><span class="project-tab-teaser">Meet people nearby through spontaneous group conversations and rooms tied to places.</span></span><span class="project-tab-kind">SOCIAL · LIVE</span><span aria-hidden="true" class="project-tab-toggle"></span></summary><div class="project-tab-panel"><article class="rework-card featured" id="neruko">
@@ -1933,7 +1953,7 @@ body[data-theme="dark"] .community-card {
 </article></div></details>
 </div>
 </section>
-<section class="category">
+<section class="category audio-category">
 <div class="category-head"><strong>02 / Audio</strong></div>
 <div class="rework-grid project-tab-list">
 <details class="project-tab" data-project="airwave"><summary class="project-tab-head"><span aria-hidden="true" class="project-tab-mark"></span><span class="project-tab-copy"><span class="project-tab-name">Airwave</span><span class="project-tab-teaser">Find a station somewhere in the world, and let it play.</span></span><span class="project-tab-kind">RADIO · PWA</span><span aria-hidden="true" class="project-tab-toggle"></span></summary><div class="project-tab-panel"><article class="rework-card" id="airwave">
@@ -1962,9 +1982,15 @@ body[data-theme="dark"] .community-card {
 </article></div></details>
 </div>
 </section>
-<section class="category">
+<section class="category games-category">
 <div class="category-head"><strong>03 / Games</strong></div>
 <div class="rework-grid project-tab-list"><details class="project-tab" data-project="nonogram"><summary class="project-tab-head"><span aria-hidden="true" class="project-tab-mark"></span><span class="project-tab-copy"><span class="project-tab-name">Nonogram</span><span class="project-tab-teaser">A quiet little puzzle: read the clues, fill the grid, reveal the picture.</span></span><span class="project-tab-kind">LOGIC GAME · WEB / PWA</span><span aria-hidden="true" class="project-tab-toggle"></span></summary><div class="project-tab-panel"><article class="rework-card" id="nonogram"><div class="rework-top"><span aria-hidden="true" class="rework-icon nonogram-icon"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rework-type">LOGIC GAME · WEB / PWA</span></div><p class="project-detail">Nonogram is an endless picture-logic game. Row and column clues guide each puzzle, while independently saved Easy, Normal and Hard journeys keep the next challenge coming. It opens straight on the game, with no title-screen detour.</p><ul class="project-highlights"><li>Three difficulty profiles with separate progress</li><li>Uniquely validated generated puzzles and shuffled grid sizes</li><li>Touch and drag controls, undo, hints, six themes and local saves</li></ul><div aria-label="Nonogram links" class="project-links"><a class="project-source" href="https://github.com/PrasannaOne/Nonogram" rel="noopener noreferrer" target="_blank">Source <span>↗</span></a><a class="project-live" href="https://prasannaone.github.io/Nonogram/" rel="noopener noreferrer" target="_blank">Play Nonogram <span>↗</span></a></div></article></div></details>
+<details class="project-tab" data-project="nonodream"><summary class="project-tab-head"><span aria-hidden="true" class="project-tab-mark nonodream-tab-mark"></span><span class="project-tab-copy"><span class="project-tab-name">NonoDream</span><span class="project-tab-teaser">A Nonogram that learns how you solve and shapes the next challenge around you.</span></span><span class="project-tab-kind">ADAPTIVE LOGIC GAME · PWA</span><span aria-hidden="true" class="project-tab-toggle"></span></summary><div class="project-tab-panel"><article class="rework-card" id="nonodream">
+<div class="rework-top"><span aria-hidden="true" class="rework-icon nonodream-icon">🧩</span><span class="rework-type">ADAPTIVE LOGIC GAME · PWA</span></div>
+<p class="project-detail">NonoDream is an adaptive picture-logic puzzle that builds a local understanding of your solving style as you play. Start directly at 7×7, then progress across 5×5 to 15×15 boards as it responds to your pace, accuracy, hints and other gameplay patterns. Your progress and learning profile stay on your device.</p>
+<ul class="project-highlights"><li>Adaptive progression, with no difficulty picker</li><li>Uniquely checked puzzles and a deterministic logic solver</li><li>Offline-first play, local progress and six themes</li></ul>
+<div aria-label="NonoDream links" class="project-links"><a class="project-source" href="https://github.com/PrasannaOne/NonoDream" rel="noopener noreferrer" target="_blank">Source <span>↗</span></a><a class="project-live" href="https://prasannaone.github.io/NonoDream/" rel="noopener noreferrer" target="_blank">Play NonoDream <span>↗</span></a></div>
+</article></div></details>
 <details class="project-tab" data-project="bounce-tales"><summary class="project-tab-head"><span aria-hidden="true" class="project-tab-mark"></span><span class="project-tab-copy"><span class="project-tab-name">Bounce Tales</span><span class="project-tab-teaser">A familiar little red ball, rebuilt for today’s browsers and screens.</span></span><span class="project-tab-kind">GAME · WEB / PWA</span><span aria-hidden="true" class="project-tab-toggle"></span></summary><div class="project-tab-panel"><article class="rework-card" id="bounce-tales">
 <div class="rework-top">
 <span aria-hidden="true" class="rework-icon bounce-icon"><i></i></span>
@@ -1991,7 +2017,7 @@ body[data-theme="dark"] .community-card {
 </article></div></details>
 </div>
 </section>
-<section class="category">
+<section class="category tools-category">
 <div class="category-head"><strong>04 / Tools</strong></div>
 <div class="rework-grid project-tab-list">
 <details class="project-tab" data-project="deepcalc"><summary class="project-tab-head"><span aria-hidden="true" class="project-tab-mark"></span><span class="project-tab-copy"><span class="project-tab-name">DeepCalc</span><span class="project-tab-teaser">A calculation notepad where working, notes and answers stay together.</span></span><span class="project-tab-kind">CALCULATOR · WEB + ANDROID</span><span aria-hidden="true" class="project-tab-toggle"></span></summary><div class="project-tab-panel"><article class="rework-card" id="deepcalc">
@@ -2021,7 +2047,7 @@ body[data-theme="dark"] .community-card {
 </article></div></details>
 </div>
 </section>
-<section class="category">
+<section class="category experiments-category">
 <div class="category-head"><strong>05 / Experiments</strong></div>
 <div class="rework-grid project-tab-list">
 <details class="project-tab" data-project="skylight"><summary class="project-tab-head"><span aria-hidden="true" class="project-tab-mark"></span><span class="project-tab-copy"><span class="project-tab-name">SkyLight</span><span class="project-tab-teaser">An endless night sky where you can connect stars and make your own constellations.</span></span><span class="project-tab-kind">CREATIVE · PWA</span><span aria-hidden="true" class="project-tab-toggle"></span></summary><div class="project-tab-panel"><article class="rework-card" id="skylight">
